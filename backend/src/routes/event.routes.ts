@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import * as eventController from '../controllers/event.controller';
+import * as bookingController from '../controllers/booking.controller';
 import { authenticate, authorizeAdmin } from '../middleware/auth.middleware';
 
 const router = Router();
@@ -18,5 +19,11 @@ router.put('/:id', authenticate, authorizeAdmin, eventController.updateEvent);
 
 // Admin: Delete an event
 router.delete('/:id', authenticate, authorizeAdmin, eventController.deleteEvent);
+
+// Protected: Book tickets for an event
+router.post('/:id/book', authenticate, bookingController.bookTickets);
+
+// Admin: Add seats to an event
+router.post('/:id/add-seats', authenticate, authorizeAdmin, bookingController.addSeats);
 
 export default router;

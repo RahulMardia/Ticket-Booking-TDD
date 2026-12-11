@@ -1,0 +1,144 @@
+import { useCallback, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Filter, LogOut } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import EventCard from '@/components/ui/EventCard';
+import EventFilter, { EventFilterState } from '@/components/ui/EventFilter';
+import { logoutAction } from '@/redux/actions/authActions';
+import { EventItem, EventSearchParams, getEvents } from '@/redux/actions/eventActions';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import './Dashboard.css';
+
+const INITIAL_FILTERS: EventFilterState = {
+  search: '',
+  category: 'ALL',
+  startDate: '',
+  endDate: '',
+  minPrice: '',
+  maxPrice: '',
+};
+
+const Dashboard = () => {
+  const navigate = useNavigate();
+  const dispatch = useAppDispatch();
+  const { error } = useAppSelector((state) => state.common);
+  const [events, setEvents] = useState<EventItem[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [showFilters, setShowFilters] = useState(false);
+  const [filters, setFilters] = useState<EventFilterState>(INITIAL_FILTERS);
+  const [bookingNotice, setBookingNotice] = useState<string | null>(null);
+
+  const fetchEventsList = useCallback(
+    async (activeFilters: EventFilterState) => {
+      setIsLoading(true);
+      const queryParams: EventSearchParams = {};
+
+      if (activeFilters.search.trim()) queryParams.search = activeFilters.search.trim();
+      if (activeFilters.category !== 'ALL') queryParams.category = activeFilters.category;
+      if (activeFilters.startDate) queryParams.startDate = activeFilters.startDate;
+      if (activeFilters.endDate) queryParams.endDate = activeFilters.endDate;
+      if (activeFilters.minPrice !== '') queryParams.minPrice = activeFilters.minPrice;
+      if (activeFilters.maxPrice !== '') queryParams.maxPrice = activeFilters.maxPrice;
+
+      const response = await dispatch(getEvents(queryParams));
+      if (Array.isArray(response)) {
+        setEvents(response);
+      }
+      setIsLoading(false);
+    },
+    [dispatch],
+  );
+
+  useEffect(() => {
+    fetchEventsList(INITIAL_FILTERS);
+  }, [fetchEventsList]);
+
+  const handleClearFilters = () => {
+    setFilters(INITIAL_FILTERS);
+    fetchEventsList(INITIAL_FILTERS);
+  };
+
+  const handleLogout = () => {
+    dispatch(logoutAction());
+    navigate('/login');
+  };
+
+  const handleBookClick = (event: EventItem) => {
+    setBookingNotice(
+      `Selected "${event.name}" (${event.eventCode}). Ticket booking checkout will be wired in the Bookings UI step.`,
+    );
+  };
+
+  return (
+    <div className="dashboard-page">
+      <div className="dashboard-container">
+        <header className="dashboard-header">
+          <div>
+            <h1 className="dashboard-title">Upcoming Events</h1>
+            <p className="dashboard-subtitle">
+              Browse live concerts, conferences, sports, and theatre near you.
+            </p>
+          </div>
+          <div className="dashboard-actions">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setShowFilters((prev) => !prev)}
+              className={
+                showFilters ? 'dashboard-filter-toggle-active' : 'dashboard-filter-toggle'
+              }
+            >
+              <Filter className="mr-2 h-4 w-4" />
+              Filters
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={handleLogout}
+              className="dashboard-logout-btn"
+            >
+              <LogOut className="mr-2 h-4 w-4" />
+              Logout
+            </Button>
+          </div>
+        </header>
+
+        {showFilters && (
+          <div className="dashboard-filter-panel">
+            <EventFilter filters={filters} setFilters={setFilters} />
+            <div className="dashboard-filter-actions">
+              <Button type="button" variant="ghost" onClick={handleClearFilters}>
+                Clear
+              </Button>
+              <Button type="button" onClick={() => fetchEventsList(filters)}>
+                Apply Filters
+              </Button>
+            </div>
+          </div>
+        )}
+
+        {error && (
+          <div role="alert" className="dashboard-error-banner">
+            {error}
+          </div>
+        )}
+
+        {bookingNotice && <div className="dashboard-info-banner">{bookingNotice}</div>}
+
+        <div className="dashboard-grid">
+          {isLoading ? (
+            <div className="dashboard-empty">Loading upcoming events...</div>
+          ) : events.length > 0 ? (
+            events.map((event) => (
+              <EventCard key={event._id} event={event} onBookClick={handleBookClick} />
+            ))
+          ) : (
+            <div className="dashboard-empty">No upcoming events match your filters.</div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Dashboard;

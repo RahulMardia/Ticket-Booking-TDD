@@ -1,0 +1,57 @@
+.admin-event-card {
+  @apply relative flex h-full w-full flex-col justify-between overflow-hidden rounded-xl border border-[#4688BD]/50 bg-[#233970]/85 p-6 text-[#F0EFE0] shadow-xl backdrop-blur-xl;
+}
+
+.admin-event-overlay {
+  @apply absolute inset-0 z-10 flex flex-col justify-between bg-[#1a2952]/95 p-6 backdrop-blur-xl;
+}
+
+.admin-event-overlay-header {
+  @apply flex items-start justify-between;
+}
+
+.admin-event-overlay-title {
+  @apply text-lg font-bold text-[#F0EFE0];
+}
+
+.admin-event-overlay-id {
+  @apply font-mono text-xs text-[#83D7EA]/75;
+}
+
+.admin-event-actions {
+  @apply flex flex-col gap-3;
+}
+
+.admin-event-seats-box {
+  @apply rounded-xl border border-[#4688BD]/45 bg-[#233970]/70 p-4;
+}
+
+.admin-event-seats-label {
+  @apply mb-2 block text-xs uppercase tracking-wider text-[#83D7EA];
+}
+
+.admin-event-seats-input {
+  @apply mb-3 h-10 border-[#4688BD]/60 bg-[#1e3161]/80 text-[#F0EFE0];
+}
+
+.admin-event-seats-btns {
+  @apply flex gap-2;
+}
+
+.admin-event-manage-btn {
+  margin-top: 1.25rem;
+  width: 100%;
+  @apply border-[#4688BD] bg-[#4688BD]/20 text-[#F0EFE0] hover:bg-[#83D7EA] hover:text-[#1d2e5c];
+}
+
+.admin-event-btn-edit {
+  @apply w-full justify-start bg-[#4688BD]/30 text-[#F0EFE0] hover:bg-[#83D7EA] hover:text-[#1d2e5c];
+}
+
+.admin-event-btn-seats {
+  @apply w-full justify-start border border-[#83D7EA]/40 bg-[#83D7EA]/15 text-[#83D7EA] hover:bg-[#83D7EA] hover:text-[#1d2e5c];
+}
+
+.admin-event-btn-delete {
+  @apply w-full justify-start border border-red-400/40 bg-red-500/15 text-red-200 hover:bg-red-500 hover:text-white;
+}

@@ -1,0 +1,18 @@
+.category-select-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.category-select-label {
+  @apply text-xs font-medium uppercase tracking-wider text-[#F0EFE0]/80;
+}
+
+.category-select-input {
+  @apply flex h-11 w-full rounded-md border border-[#4688BD]/60 bg-[#1e3161]/80 px-3 py-2 text-sm text-[#F0EFE0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#83D7EA];
+}
+
+.category-select-option {
+  background-color: #1d2e5c;
+  color: #F0EFE0;
+}

@@ -1,0 +1,73 @@
+.admin-page {
+  @apply min-h-dvh w-full bg-gradient-to-br from-[#1d2e5c] via-[#304B8E] to-[#233a73] px-6 py-8 text-[#F0EFE0] md:px-10;
+}
+
+.admin-container {
+  @apply mx-auto w-full max-w-7xl;
+}
+
+.admin-header {
+  @apply mb-8 flex flex-col justify-between gap-4 border-b border-[#4688BD]/40 pb-6 sm:flex-row sm:items-center;
+}
+
+.admin-title {
+  @apply text-3xl font-extrabold tracking-tight text-[#F0EFE0] md:text-4xl;
+}
+
+.admin-subtitle {
+  @apply mt-1 text-sm text-[#83D7EA]/85;
+}
+
+.admin-actions {
+  @apply flex flex-wrap items-center gap-3;
+}
+
+.admin-add-toggle-close {
+  @apply border border-[#4688BD] bg-[#233970]/70 text-[#F0EFE0] hover:bg-[#4688BD]/40;
+}
+
+.admin-logout-btn {
+  @apply border-[#4688BD] bg-transparent text-[#F0EFE0] hover:bg-[#83D7EA] hover:text-[#1d2e5c];
+}
+
+.admin-form-card {
+  @apply mb-10 rounded-2xl border border-[#4688BD]/50 bg-[#233970]/85 p-6 shadow-2xl backdrop-blur-xl;
+}
+
+.admin-form-title {
+  @apply mb-5 text-xl font-bold text-[#F0EFE0];
+}
+
+.admin-form-grid {
+  @apply grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4;
+}
+
+.admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.admin-field-label {
+  @apply text-xs font-medium uppercase tracking-wider text-[#F0EFE0]/80;
+}
+
+.admin-field-input {
+  @apply h-11 border-[#4688BD]/60 bg-[#1e3161]/80 text-[#F0EFE0];
+}
+
+.admin-form-submit-row {
+  @apply col-span-full mt-2 flex justify-end;
+}
+
+.admin-error-banner {
+  @apply mb-6 rounded-xl border border-red-400/50 bg-red-500/20 p-3 text-center text-sm text-[#F0EFE0];
+}
+
+.admin-grid {
+  @apply grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3;
+}
+
+.admin-empty {
+  @apply col-span-full rounded-xl border border-[#4688BD]/40 bg-[#233970]/60 py-14 text-center text-[#F0EFE0]/70;
+}

@@ -1,0 +1,59 @@
+.dashboard-page {
+  @apply min-h-dvh w-full bg-gradient-to-br from-[#1d2e5c] via-[#304B8E] to-[#233a73] px-6 py-8 text-[#F0EFE0] md:px-10;
+}
+
+.dashboard-container {
+  @apply mx-auto w-full max-w-7xl;
+}
+
+.dashboard-header {
+  @apply mb-8 flex flex-col justify-between gap-4 border-b border-[#4688BD]/40 pb-6 sm:flex-row sm:items-center;
+}
+
+.dashboard-title {
+  @apply text-3xl font-extrabold tracking-tight text-[#F0EFE0] md:text-4xl;
+}
+
+.dashboard-subtitle {
+  @apply mt-1 text-sm text-[#83D7EA]/85;
+}
+
+.dashboard-actions {
+  @apply flex flex-wrap items-center gap-3;
+}
+
+.dashboard-filter-toggle {
+  @apply border-[#4688BD] bg-[#233970]/70 text-[#F0EFE0] hover:bg-[#4688BD]/35;
+}
+
+.dashboard-filter-toggle-active {
+  @apply bg-[#83D7EA] text-[#1d2e5c] hover:bg-[#83D7EA]/90;
+}
+
+.dashboard-logout-btn {
+  @apply border-[#4688BD] bg-transparent text-[#F0EFE0] hover:bg-[#83D7EA] hover:text-[#1d2e5c];
+}
+
+.dashboard-filter-panel {
+  @apply mb-8 flex flex-col gap-4;
+}
+
+.dashboard-filter-actions {
+  @apply flex justify-end gap-3;
+}
+
+.dashboard-error-banner {
+  @apply mb-6 rounded-xl border border-red-400/50 bg-red-500/20 p-3 text-center text-sm text-[#F0EFE0];
+}
+
+.dashboard-info-banner {
+  @apply mb-6 rounded-xl border border-[#83D7EA]/40 bg-[#4688BD]/25 p-3 text-center text-sm text-[#F0EFE0];
+}
+
+.dashboard-grid {
+  @apply grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3;
+}
+
+.dashboard-empty {
+  @apply col-span-full rounded-xl border border-[#4688BD]/40 bg-[#233970]/60 py-14 text-center text-[#F0EFE0]/70;
+}

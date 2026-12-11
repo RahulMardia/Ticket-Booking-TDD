@@ -6,6 +6,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AdminEventCard from '@/components/ui/AdminEventCard';
 import CategorySelect from '@/components/ui/CategorySelect';
+import ThemedDatePicker from '@/components/ui/ThemedDatePicker';
+import { SET_ERROR } from '@/redux/actionTypes';
 import { logoutAction } from '@/redux/actions/authActions';
 import {
   addEventAction,
@@ -55,7 +57,11 @@ const AdminDashboard = () => {
 
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (ticketPrice === '' || seatsAvailable === '' || !dateTime) return;
+    if (!dateTime) {
+      dispatch({ type: SET_ERROR, payload: 'Please select a Date & Time for the event.' });
+      return;
+    }
+    if (ticketPrice === '' || seatsAvailable === '') return;
     setIsProcessing(true);
 
     const created = await dispatch(
@@ -197,13 +203,11 @@ const AdminDashboard = () => {
                 <Label htmlFor="add-datetime" className="admin-field-label">
                   Date &amp; Time
                 </Label>
-                <Input
+                <ThemedDatePicker
                   id="add-datetime"
-                  type="datetime-local"
-                  required
+                  mode="datetime"
                   value={dateTime}
-                  onChange={(e) => setDateTime(e.target.value)}
-                  className="admin-field-input"
+                  onChange={setDateTime}
                 />
               </div>
 
@@ -245,7 +249,7 @@ const AdminDashboard = () => {
               </div>
 
               <div className="admin-form-submit-row">
-                <Button type="submit" disabled={isProcessing}>
+                <Button type="submit" disabled={isProcessing} className="admin-form-submit-btn">
                   <Save className="mr-2 h-4 w-4" />
                   {isProcessing ? 'Creating...' : 'Create Event'}
                 </Button>

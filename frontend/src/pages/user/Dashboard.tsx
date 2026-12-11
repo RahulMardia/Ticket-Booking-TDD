@@ -35,8 +35,12 @@ const Dashboard = () => {
 
       if (activeFilters.search.trim()) queryParams.search = activeFilters.search.trim();
       if (activeFilters.category !== 'ALL') queryParams.category = activeFilters.category;
-      if (activeFilters.startDate) queryParams.startDate = activeFilters.startDate;
-      if (activeFilters.endDate) queryParams.endDate = activeFilters.endDate;
+      if (activeFilters.startDate) {
+        queryParams.startDate = new Date(`${activeFilters.startDate}T00:00:00`).toISOString();
+      }
+      if (activeFilters.endDate) {
+        queryParams.endDate = new Date(`${activeFilters.endDate}T23:59:59.999`).toISOString();
+      }
       if (activeFilters.minPrice !== '') queryParams.minPrice = activeFilters.minPrice;
       if (activeFilters.maxPrice !== '') queryParams.maxPrice = activeFilters.maxPrice;
 
@@ -52,6 +56,11 @@ const Dashboard = () => {
   useEffect(() => {
     fetchEventsList(INITIAL_FILTERS);
   }, [fetchEventsList]);
+
+  const handleApplyFilters = (e: React.FormEvent) => {
+    e.preventDefault();
+    fetchEventsList(filters);
+  };
 
   const handleClearFilters = () => {
     setFilters(INITIAL_FILTERS);
@@ -104,17 +113,15 @@ const Dashboard = () => {
         </header>
 
         {showFilters && (
-          <div className="dashboard-filter-panel">
+          <form onSubmit={handleApplyFilters} className="dashboard-filter-panel">
             <EventFilter filters={filters} setFilters={setFilters} />
             <div className="dashboard-filter-actions">
-              <Button type="button" variant="ghost" onClick={handleClearFilters}>
+              <Button type="button" variant="outline" onClick={handleClearFilters}>
                 Clear
               </Button>
-              <Button type="button" onClick={() => fetchEventsList(filters)}>
-                Apply Filters
-              </Button>
+              <Button type="submit">Apply Filters</Button>
             </div>
-          </div>
+          </form>
         )}
 
         {error && (

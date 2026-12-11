@@ -35,7 +35,7 @@
 }
 
 .dashboard-filter-panel {
-  @apply mb-8 flex flex-col gap-4;
+  @apply relative z-20 mb-8 flex flex-col gap-4;
 }
 
 .dashboard-filter-actions {

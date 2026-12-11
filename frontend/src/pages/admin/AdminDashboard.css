@@ -31,7 +31,7 @@
 }
 
 .admin-form-card {
-  @apply mb-10 rounded-2xl border border-[#4688BD]/50 bg-[#233970]/85 p-6 shadow-2xl backdrop-blur-xl;
+  @apply relative z-20 mb-10 rounded-2xl border border-[#4688BD]/50 bg-[#233970]/85 p-6 shadow-2xl backdrop-blur-xl;
 }
 
 .admin-form-title {
@@ -54,10 +54,21 @@
 
 .admin-field-input {
   @apply h-11 border-[#4688BD]/60 bg-[#1e3161]/80 text-[#F0EFE0];
+  -moz-appearance: textfield;
+}
+
+.admin-field-input::-webkit-inner-spin-button,
+.admin-field-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
 
 .admin-form-submit-row {
-  @apply col-span-full mt-2 flex justify-end;
+  @apply flex items-end justify-end;
+}
+
+.admin-form-submit-btn {
+  @apply h-11 w-full lg:w-auto;
 }
 
 .admin-error-banner {

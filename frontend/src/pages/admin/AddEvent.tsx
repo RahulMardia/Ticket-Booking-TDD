@@ -5,6 +5,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import CategorySelect from '@/components/ui/CategorySelect';
+import ThemedDatePicker from '@/components/ui/ThemedDatePicker';
+import { SET_ERROR } from '@/redux/actionTypes';
 import { addEventAction } from '@/redux/actions/eventActions';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import './EventForm.css';
@@ -25,7 +27,11 @@ const AddEvent = () => {
 
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (ticketPrice === '' || seatsAvailable === '' || !dateTime) return;
+    if (!dateTime) {
+      dispatch({ type: SET_ERROR, payload: 'Please select a Date & Time for the event.' });
+      return;
+    }
+    if (ticketPrice === '' || seatsAvailable === '') return;
     setIsProcessing(true);
 
     const created = await dispatch(
@@ -116,13 +122,11 @@ const AddEvent = () => {
             <Label htmlFor="new-datetime" className="event-form-label">
               Date &amp; Time
             </Label>
-            <Input
+            <ThemedDatePicker
               id="new-datetime"
-              type="datetime-local"
-              required
+              mode="datetime"
               value={dateTime}
-              onChange={(e) => setDateTime(e.target.value)}
-              className="event-form-input"
+              onChange={setDateTime}
             />
           </div>
 

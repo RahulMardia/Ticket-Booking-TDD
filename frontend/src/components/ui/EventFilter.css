@@ -1,11 +1,28 @@
 .event-filter-bar {
-  @apply grid w-full grid-cols-1 gap-4 rounded-xl border border-[#4688BD]/45 bg-[#233970]/80 p-5 shadow-xl backdrop-blur-xl sm:grid-cols-2 lg:grid-cols-4;
+  @apply grid w-full grid-cols-1 gap-4 rounded-xl border border-[#4688BD]/45 bg-[#233970]/80 p-5 shadow-xl backdrop-blur-xl sm:grid-cols-2 lg:grid-cols-12;
+}
+
+.event-filter-col-search {
+  @apply lg:col-span-3;
+}
+
+.event-filter-col-category {
+  @apply lg:col-span-2;
+}
+
+.event-filter-col-dates {
+  @apply grid grid-cols-2 gap-2 sm:col-span-2 lg:col-span-4;
+}
+
+.event-filter-col-prices {
+  @apply grid grid-cols-2 gap-2 sm:col-span-2 lg:col-span-3;
 }
 
 .event-filter-group {
   display: flex;
   flex-direction: column;
   gap: 0.375rem;
+  min-width: 0;
 }
 
 .event-filter-label {
@@ -14,12 +31,20 @@
 
 .event-filter-input {
   @apply h-11 border-[#4688BD]/60 bg-[#1e3161]/80 text-[#F0EFE0] placeholder:text-[#F0EFE0]/45;
+  -moz-appearance: textfield;
+}
+
+.event-filter-input::-webkit-inner-spin-button,
+.event-filter-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
 
 .event-filter-select {
   @apply h-11 w-full cursor-pointer rounded-md border border-[#4688BD]/60 bg-[#1e3161]/80 px-3 text-sm text-[#F0EFE0] focus:outline-none focus:ring-2 focus:ring-[#83D7EA];
 }
 
-.event-filter-pair {
-  @apply grid grid-cols-2 gap-2;
+.event-filter-select option {
+  background-color: #1d2e5c;
+  color: #F0EFE0;
 }

@@ -1,0 +1,95 @@
+.themed-dp-wrapper {
+  @apply relative w-full;
+}
+
+.themed-dp-trigger {
+  @apply flex h-11 w-full items-center justify-between gap-2 rounded-md border border-[#4688BD]/60 bg-[#1e3161]/80 px-3 text-sm text-[#F0EFE0] transition-colors hover:border-[#83D7EA]/70 focus:outline-none focus:ring-2 focus:ring-[#83D7EA];
+}
+
+.themed-dp-value {
+  @apply truncate text-left text-[#F0EFE0];
+}
+
+.themed-dp-placeholder {
+  @apply truncate text-left text-[#F0EFE0]/45;
+}
+
+.themed-dp-icons {
+  @apply flex shrink-0 items-center gap-1.5;
+}
+
+.themed-dp-clear {
+  @apply rounded p-0.5 text-[#F0EFE0]/60 hover:bg-[#4688BD]/30 hover:text-[#F0EFE0];
+}
+
+.themed-dp-cal-icon {
+  @apply h-4 w-4 text-[#83D7EA];
+}
+
+.themed-dp-popover {
+  @apply absolute left-0 z-50 mt-2 w-72 rounded-xl border border-[#4688BD]/60 bg-[#1d2e5c] p-4 text-[#F0EFE0] shadow-2xl;
+}
+
+.themed-dp-header {
+  @apply mb-3 flex items-center justify-between;
+}
+
+.themed-dp-nav-btn {
+  @apply flex h-8 w-8 items-center justify-center rounded-lg border border-[#4688BD]/40 bg-[#233970] text-[#83D7EA] transition-colors hover:bg-[#4688BD]/40 hover:text-[#F0EFE0];
+}
+
+.themed-dp-month-label {
+  @apply text-sm font-semibold text-[#F0EFE0];
+}
+
+.themed-dp-weekdays {
+  @apply mb-1.5 grid grid-cols-7 text-center text-[11px] font-semibold uppercase text-[#83D7EA]/80;
+}
+
+.themed-dp-days {
+  @apply grid grid-cols-7 gap-1;
+}
+
+.themed-dp-day {
+  @apply flex h-8 w-full items-center justify-center rounded-md text-xs font-medium text-[#F0EFE0] transition-colors hover:bg-[#4688BD]/45;
+}
+
+.themed-dp-day-outside {
+  @apply text-[#F0EFE0]/30;
+}
+
+.themed-dp-day-selected {
+  @apply bg-[#83D7EA] font-bold text-[#1d2e5c] hover:bg-[#83D7EA];
+}
+
+.themed-dp-day-today {
+  @apply border border-[#83D7EA]/60;
+}
+
+.themed-dp-time-row {
+  @apply mt-3 flex items-center justify-between gap-2 border-t border-[#4688BD]/35 pt-3;
+}
+
+.themed-dp-time-label {
+  @apply text-xs font-medium uppercase tracking-wider text-[#83D7EA];
+}
+
+.themed-dp-time-selects {
+  @apply flex items-center gap-1.5;
+}
+
+.themed-dp-select {
+  @apply h-8 rounded-md border border-[#4688BD]/60 bg-[#233970] px-2 text-xs text-[#F0EFE0] focus:outline-none focus:ring-2 focus:ring-[#83D7EA];
+}
+
+.themed-dp-footer {
+  @apply mt-3 flex items-center justify-between border-t border-[#4688BD]/35 pt-2.5 text-xs;
+}
+
+.themed-dp-footer-link {
+  @apply font-medium text-[#83D7EA] hover:underline;
+}
+
+.themed-dp-done-btn {
+  @apply rounded-md bg-[#83D7EA] px-3 py-1 font-semibold text-[#1d2e5c] hover:bg-[#83D7EA]/90;
+}

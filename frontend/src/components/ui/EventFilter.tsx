@@ -1,5 +1,6 @@
 import React from 'react';
 import { Input } from '@/components/ui/input';
+import ThemedDatePicker from '@/components/ui/ThemedDatePicker';
 import './EventFilter.css';
 
 export interface EventFilterState {
@@ -19,7 +20,7 @@ interface EventFilterProps {
 const EventFilter = ({ filters, setFilters }: EventFilterProps) => {
   return (
     <div className="event-filter-bar">
-      <div className="event-filter-group">
+      <div className="event-filter-group event-filter-col-search">
         <label htmlFor="filter-search" className="event-filter-label">
           Search Name / Venue
         </label>
@@ -33,7 +34,7 @@ const EventFilter = ({ filters, setFilters }: EventFilterProps) => {
         />
       </div>
 
-      <div className="event-filter-group">
+      <div className="event-filter-group event-filter-col-category">
         <label htmlFor="filter-category" className="event-filter-label">
           Category
         </label>
@@ -51,34 +52,32 @@ const EventFilter = ({ filters, setFilters }: EventFilterProps) => {
         </select>
       </div>
 
-      <div className="event-filter-pair">
+      <div className="event-filter-col-dates">
         <div className="event-filter-group">
           <label htmlFor="filter-start-date" className="event-filter-label">
             From Date
           </label>
-          <Input
+          <ThemedDatePicker
             id="filter-start-date"
-            type="date"
+            mode="date"
             value={filters.startDate}
-            onChange={(e) => setFilters({ ...filters, startDate: e.target.value })}
-            className="event-filter-input"
+            onChange={(val) => setFilters({ ...filters, startDate: val })}
           />
         </div>
         <div className="event-filter-group">
           <label htmlFor="filter-end-date" className="event-filter-label">
             To Date
           </label>
-          <Input
+          <ThemedDatePicker
             id="filter-end-date"
-            type="date"
+            mode="date"
             value={filters.endDate}
-            onChange={(e) => setFilters({ ...filters, endDate: e.target.value })}
-            className="event-filter-input"
+            onChange={(val) => setFilters({ ...filters, endDate: val })}
           />
         </div>
       </div>
 
-      <div className="event-filter-pair">
+      <div className="event-filter-col-prices">
         <div className="event-filter-group">
           <label htmlFor="filter-min-price" className="event-filter-label">
             Min Price (₹)
@@ -92,7 +91,7 @@ const EventFilter = ({ filters, setFilters }: EventFilterProps) => {
             onChange={(e) =>
               setFilters({
                 ...filters,
-                minPrice: e.target.value ? Number(e.target.value) : '',
+                minPrice: e.target.value !== '' ? Number(e.target.value) : '',
               })
             }
             className="event-filter-input"
@@ -111,7 +110,7 @@ const EventFilter = ({ filters, setFilters }: EventFilterProps) => {
             onChange={(e) =>
               setFilters({
                 ...filters,
-                maxPrice: e.target.value ? Number(e.target.value) : '',
+                maxPrice: e.target.value !== '' ? Number(e.target.value) : '',
               })
             }
             className="event-filter-input"

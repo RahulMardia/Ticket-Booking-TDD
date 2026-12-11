@@ -54,3 +54,31 @@
 .event-card-book-btn {
   @apply h-10 w-full bg-[#83D7EA] font-semibold text-[#1d2e5c] hover:bg-[#83D7EA]/90 disabled:cursor-not-allowed disabled:opacity-50;
 }
+
+.event-card-qty-wrap {
+  @apply flex w-full flex-col gap-2.5;
+}
+
+.event-card-qty-bar {
+  @apply flex items-center justify-between rounded-lg border border-[#4688BD]/60 bg-[#1e3161]/80 px-2 py-1.5;
+}
+
+.event-card-qty-btn {
+  @apply h-8 w-8 text-[#F0EFE0] hover:bg-[#4688BD]/40;
+}
+
+.event-card-qty-count {
+  @apply w-12 text-center text-base font-bold text-[#83D7EA];
+}
+
+.event-card-confirm-row {
+  @apply flex gap-2;
+}
+
+.event-card-cancel-btn {
+  @apply w-1/4 border-[#4688BD] bg-transparent text-[#F0EFE0] hover:bg-[#4688BD]/30;
+}
+
+.event-card-confirm-btn {
+  @apply w-3/4 bg-[#83D7EA] font-semibold text-[#1d2e5c] hover:bg-[#83D7EA]/90;
+}

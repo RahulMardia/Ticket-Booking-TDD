@@ -4,6 +4,7 @@ import Login from '../pages/auth/Login';
 import AdminLogin from '../pages/auth/AdminLogin';
 import Register from '../pages/auth/Register';
 import Dashboard from '../pages/user/Dashboard';
+import MyBookings from '../pages/user/MyBookings';
 import AdminDashboard from '../pages/admin/AdminDashboard';
 import AddEvent from '../pages/admin/AddEvent';
 import EditEvent from '../pages/admin/EditEvent';
@@ -23,6 +24,7 @@ export default function AppRoutes() {
 
       <Route element={<ProtectedRoute />}>
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/my-bookings" element={<MyBookings />} />
         <Route path="/admin" element={<AdminDashboard />} />
         <Route path="/admin/events/new" element={<AddEvent />} />
         <Route path="/admin/events/edit/:id" element={<EditEvent />} />

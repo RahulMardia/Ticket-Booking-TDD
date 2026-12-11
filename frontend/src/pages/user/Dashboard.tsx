@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Filter, LogOut } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Filter, LogOut, Ticket } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import EventCard from '@/components/ui/EventCard';
 import EventFilter, { EventFilterState } from '@/components/ui/EventFilter';
 import { logoutAction } from '@/redux/actions/authActions';
+import { BookingItem } from '@/redux/actions/bookingActions';
 import { EventItem, EventSearchParams, getEvents } from '@/redux/actions/eventActions';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import './Dashboard.css';
@@ -72,10 +73,11 @@ const Dashboard = () => {
     navigate('/login');
   };
 
-  const handleBookClick = (event: EventItem) => {
+  const handleBookingSuccess = async (booking: BookingItem) => {
     setBookingNotice(
-      `Selected "${event.name}" (${event.eventCode}). Ticket booking checkout will be wired in the Bookings UI step.`,
+      `Confirmed ${booking.tickets} ticket(s) for ₹${booking.totalPrice.toLocaleString()}!`,
     );
+    await fetchEventsList(filters);
   };
 
   return (
@@ -89,6 +91,10 @@ const Dashboard = () => {
             </p>
           </div>
           <div className="dashboard-actions">
+            <Link to="/my-bookings" className="dashboard-bookings-link">
+              <Ticket className="mr-2 h-4 w-4" />
+              My Bookings
+            </Link>
             <Button
               type="button"
               variant="outline"
@@ -130,14 +136,25 @@ const Dashboard = () => {
           </div>
         )}
 
-        {bookingNotice && <div className="dashboard-info-banner">{bookingNotice}</div>}
+        {bookingNotice && (
+          <div className="dashboard-info-banner">
+            {bookingNotice}{' '}
+            <Link to="/my-bookings" className="font-semibold text-[#83D7EA] underline">
+              View My Bookings
+            </Link>
+          </div>
+        )}
 
         <div className="dashboard-grid">
           {isLoading ? (
             <div className="dashboard-empty">Loading upcoming events...</div>
           ) : events.length > 0 ? (
             events.map((event) => (
-              <EventCard key={event._id} event={event} onBookClick={handleBookClick} />
+              <EventCard
+                key={event._id}
+                event={event}
+                onBookingSuccess={handleBookingSuccess}
+              />
             ))
           ) : (
             <div className="dashboard-empty">No upcoming events match your filters.</div>

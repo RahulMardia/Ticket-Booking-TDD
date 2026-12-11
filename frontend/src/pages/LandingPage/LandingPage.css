@@ -1,0 +1,113 @@
+.landing-page {
+  @apply relative flex min-h-dvh w-full flex-col justify-between bg-gradient-to-br from-[#1d2e5c] via-[#304B8E] to-[#233a73] text-[#F0EFE0];
+}
+
+.landing-glow-wrapper {
+  @apply pointer-events-none fixed inset-0 overflow-hidden;
+}
+
+.landing-glow-top {
+  @apply absolute -top-32 left-1/4 h-[24rem] w-[24rem] rounded-full bg-[#83D7EA]/15 blur-3xl;
+}
+
+.landing-glow-bottom {
+  @apply absolute bottom-0 right-1/4 h-[22rem] w-[22rem] rounded-full bg-[#4688BD]/30 blur-3xl;
+}
+
+.landing-nav {
+  @apply relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-4 md:px-10;
+}
+
+.landing-brand {
+  @apply flex items-center gap-2.5;
+}
+
+.landing-brand-icon-wrap {
+  @apply flex h-9 w-9 items-center justify-center rounded-xl border border-[#83D7EA]/40 bg-[#4688BD]/35;
+}
+
+.landing-brand-icon {
+  @apply h-5 w-5 text-[#83D7EA];
+}
+
+.landing-brand-title {
+  @apply text-xl font-semibold tracking-wider text-[#F0EFE0];
+}
+
+.landing-admin-link {
+  @apply inline-flex items-center gap-2 rounded-full border border-[#4688BD]/60 bg-[#4688BD]/20 px-4 py-2 text-xs font-medium tracking-wide text-[#83D7EA] transition-colors hover:bg-[#4688BD]/40 hover:text-[#F0EFE0];
+}
+
+.landing-hero {
+  @apply relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-6 py-4 text-center md:px-10;
+}
+
+.landing-badge {
+  @apply mb-4 inline-flex items-center gap-2 rounded-full border border-[#83D7EA]/30 bg-[#4688BD]/25 px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-[#83D7EA];
+}
+
+.landing-heading {
+  @apply w-full text-3xl font-extrabold leading-tight tracking-tight text-[#F0EFE0] sm:text-5xl md:text-6xl;
+}
+
+.landing-word-rotator {
+  @apply mt-1 block min-h-[1.2em] text-[#83D7EA];
+  animation: landingWordFade 0.5s ease-out;
+}
+
+@keyframes landingWordFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.landing-subtitle {
+  @apply mt-4 max-w-3xl text-base font-light leading-relaxed text-[#F0EFE0]/80 md:text-lg;
+}
+
+.landing-cta-group {
+  @apply mt-7 flex w-full flex-col items-center justify-center gap-4 sm:w-auto sm:flex-row;
+}
+
+.landing-cta-primary {
+  @apply flex w-full items-center justify-center gap-2.5 rounded-full bg-[#83D7EA] px-8 py-3.5 font-semibold text-[#1d2e5c] shadow-lg shadow-[#83D7EA]/20 transition-transform hover:scale-105 active:scale-95 sm:w-auto;
+}
+
+.landing-cta-secondary {
+  @apply flex w-full items-center justify-center gap-2.5 rounded-full border border-[#4688BD] bg-[#4688BD]/25 px-8 py-3.5 font-medium text-[#F0EFE0] transition-all hover:scale-105 hover:bg-[#4688BD]/45 active:scale-95 sm:w-auto;
+}
+
+.landing-cta-arrow {
+  @apply h-4 w-4 text-[#83D7EA] transition-transform;
+}
+
+.landing-cta-secondary:hover .landing-cta-arrow {
+  transform: translateX(0.25rem);
+}
+
+.landing-highlights {
+  @apply mt-10 grid w-full max-w-5xl grid-cols-1 gap-4 sm:grid-cols-3;
+}
+
+.landing-highlight-card {
+  @apply rounded-xl border border-[#4688BD]/40 bg-[#233970]/60 p-4 backdrop-blur-md;
+}
+
+.landing-highlight-title {
+  @apply text-lg font-bold text-[#83D7EA];
+}
+
+.landing-highlight-desc {
+  @apply mt-1 text-xs text-[#F0EFE0]/70;
+}
+
+.landing-footer {
+  @apply relative z-10 w-full py-4 text-center;
+}
+
+.landing-footer-text {
+  @apply text-xs font-light uppercase tracking-widest text-[#F0EFE0]/50;
+}

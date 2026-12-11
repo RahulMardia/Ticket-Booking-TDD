@@ -1,0 +1,83 @@
+.auth-page {
+  @apply relative flex min-h-dvh w-full flex-col bg-gradient-to-br from-[#1d2e5c] via-[#304B8E] to-[#21366a] text-[#F0EFE0];
+}
+
+.auth-glow-wrapper {
+  @apply pointer-events-none fixed inset-0 overflow-hidden;
+}
+
+.auth-glow-top {
+  @apply absolute -top-28 -left-24 h-96 w-96 rounded-full bg-[#83D7EA]/15 blur-3xl;
+}
+
+.auth-glow-bottom {
+  @apply absolute -bottom-28 -right-24 h-96 w-96 rounded-full bg-[#4688BD]/30 blur-3xl;
+}
+
+.auth-nav {
+  @apply relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-4 md:px-10;
+}
+
+.auth-brand {
+  @apply flex items-center gap-2.5 transition-opacity hover:opacity-85;
+}
+
+.auth-brand-icon-wrap {
+  @apply flex h-9 w-9 items-center justify-center rounded-xl border border-[#83D7EA]/40 bg-[#4688BD]/30;
+}
+
+.auth-brand-icon {
+  @apply h-5 w-5 text-[#83D7EA];
+}
+
+.auth-brand-title {
+  @apply text-xl font-semibold tracking-wider text-[#F0EFE0];
+}
+
+.auth-main {
+  @apply relative z-10 flex flex-1 flex-col items-center justify-center px-4 py-3;
+}
+
+.auth-card-wrapper {
+  @apply w-full max-w-md;
+}
+
+.auth-card {
+  @apply w-full border-[#4688BD]/50 bg-[#233970]/80 text-[#F0EFE0] shadow-2xl backdrop-blur-xl;
+}
+
+.auth-card-header {
+  @apply pb-4;
+}
+
+.auth-card-title {
+  @apply text-2xl font-bold tracking-tight text-[#F0EFE0];
+}
+
+.auth-card-description {
+  @apply text-[#83D7EA]/85;
+}
+
+.auth-card-footer-prompt {
+  @apply pt-1 text-sm text-[#F0EFE0]/70;
+}
+
+.auth-card-footer-link {
+  @apply font-medium text-[#83D7EA] underline underline-offset-4 transition-colors hover:text-[#F0EFE0];
+}
+
+.auth-form-fields {
+  @apply flex flex-col gap-4;
+}
+
+.auth-submit-footer {
+  margin-top: 1.5rem;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.auth-submit-btn {
+  @apply h-11 w-full bg-[#83D7EA] font-semibold text-[#1d2e5c] hover:bg-[#83D7EA]/90;
+}

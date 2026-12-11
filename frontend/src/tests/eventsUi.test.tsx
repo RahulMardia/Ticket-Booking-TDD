@@ -35,7 +35,11 @@ describe('Events UI Components & Dashboards', () => {
       seatsAvailable: 25,
     };
 
-    render(<EventCard event={upcomingEvent} />);
+    render(
+      <Provider store={store}>
+        <EventCard event={upcomingEvent} />
+      </Provider>,
+    );
     expect(screen.getByText('Jazz Night')).toBeInTheDocument();
     expect(screen.getByText('CON-101')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Book Tickets/i })).toBeEnabled();
@@ -53,7 +57,11 @@ describe('Events UI Components & Dashboards', () => {
       seatsAvailable: 0,
     };
 
-    render(<EventCard event={soldOutEvent} />);
+    render(
+      <Provider store={store}>
+        <EventCard event={soldOutEvent} />
+      </Provider>,
+    );
     expect(screen.getByRole('button', { name: /Sold Out/i })).toBeDisabled();
   });
 
@@ -69,7 +77,11 @@ describe('Events UI Components & Dashboards', () => {
       seatsAvailable: 15,
     };
 
-    render(<EventCard event={pastEvent} />);
+    render(
+      <Provider store={store}>
+        <EventCard event={pastEvent} />
+      </Provider>,
+    );
     expect(screen.getByRole('button', { name: /Event Started/i })).toBeDisabled();
   });
 

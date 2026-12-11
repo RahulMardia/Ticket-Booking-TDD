@@ -82,8 +82,13 @@ export const searchEvents = async (query: SearchEventsQuery) => {
   const filter: Record<string, unknown> = {};
 
   if (query.search?.trim()) {
-    const regex = { $regex: escapeRegex(query.search.trim()), $options: 'i' };
-    filter.$or = [{ name: regex }, { venue: regex }, { eventCode: regex }];
+    const tokens = query.search.trim().split(/\s+/).filter(Boolean);
+    filter.$and = tokens.map((token) => {
+      const regex = { $regex: escapeRegex(token), $options: 'i' };
+      return {
+        $or: [{ name: regex }, { venue: regex }, { eventCode: regex }, { category: regex }],
+      };
+    });
   } else {
     if (query.name?.trim()) {
       filter.name = { $regex: escapeRegex(query.name.trim()), $options: 'i' };

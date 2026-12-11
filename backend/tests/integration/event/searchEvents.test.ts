@@ -21,6 +21,15 @@ describe('Events API - GET /api/events/search', () => {
     expect(res.body.data[0].eventCode).toBe('CON-101');
   });
 
+  it('should flexibly match multi-word search across name, venue, and eventCode', async () => {
+    const res = await authRequest(userToken).get('/api/events/search?search=arijit%20stadium');
+
+    expect(res.status).toBe(200);
+    expect(res.body.success).toBe(true);
+    expect(res.body.data).toHaveLength(1);
+    expect(res.body.data[0].eventCode).toBe('CON-101');
+  });
+
   it('should search events by venue (case-insensitive partial match)', async () => {
     const res = await authRequest(userToken).get('/api/events/search?venue=stadium');
 

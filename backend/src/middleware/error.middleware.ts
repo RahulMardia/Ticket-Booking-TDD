@@ -25,6 +25,21 @@ export const errorHandler = (
     });
   }
 
+  if (err.name === 'CastError') {
+    return res.status(400).json({
+      success: false,
+      message: 'Invalid ID format',
+    });
+  }
+
+  const mongoErr = err as Error & { code?: number };
+  if (mongoErr.code === 11000) {
+    return res.status(409).json({
+      success: false,
+      message: 'Duplicate key error',
+    });
+  }
+
   return res.status(500).json({
     success: false,
     message: 'Internal Server Error',

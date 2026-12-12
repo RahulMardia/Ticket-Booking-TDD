@@ -200,17 +200,6 @@ Snapshots:   0 total
 
 ---
 
-## Screenshots
-
-*(Add your captured screenshots to `docs/` and verify the filenames match below:)*
-
-- **Landing Page**: `![Landing Page](docs/landing.png)`
-- **Login & Registration**: `![Login Page](docs/login.png)`
-- **Upcoming Events & Filters**: `![Upcoming Events](docs/dashboard.png)`
-- **My Bookings & Cancellation**: `![My Bookings](docs/my-bookings.png)`
-- **Admin Command Center**: `![Admin Dashboard](docs/admin-dashboard.png)`
-
----
 
 ## My AI Usage
 
